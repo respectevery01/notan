@@ -10,7 +10,6 @@ export function generateMetadata(): Metadata {
   return {
     title: `页面不存在 — ${cfg.site.title}`,
     description: "这一页不存在，或者地址已经换了。",
-    robots: { index: false, follow: true },
   };
 }
 
