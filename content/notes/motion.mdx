@@ -1,0 +1,23 @@
+动效统一用 CSS 过渡和三个缓动变量，没有引入动画库。
+
+## 缓动变量
+
+```css
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);        /* 进出场 */
+  --ease-snappy: cubic-bezier(.2, 0, 0, 1);        /* 小控件 */
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);  /* 回弹 */
+}
+```
+
+## 常见的几处
+
+- 页面切换：`app/template.tsx` 的 `.page-enter::after` 蒙层淡出
+- 顶栏 dock：滚动时收成胶囊，用 `--ease-spring`
+- 主题切换：View Transition API——切暗色时新画面从按钮处圆形扩散，切亮色时旧画面（暗）收缩回按钮（`clip-path: circle()`，600ms `cubic-bezier(.4,0,.2,1)`）；不支持或 `prefers-reduced-motion` 时直接切换。太阳和月亮两个图标互换（`.tb-ic`）
+- 页脚图标 hover：`rotate(-14deg) scale(1.14)`
+- 章节封面：`HeroSky` 切章时的 680ms 扫光
+
+## 尊重系统设置
+
+`prefers-reduced-motion` 下关掉封面扫光与长过渡——在 `HeroSky.tsx` 里判断过，新增动效时照做。

@@ -1,0 +1,24 @@
+整站就三种布局：顶栏、笔记三栏、博客单栏。
+
+## 顶栏
+
+`SiteHeader` 固定在顶部。页面往下滚之后会收成居中的胶囊 dock，带背景模糊；点搜索框展开输入框时会临时退出 dock 态，避免和导航重叠。
+
+## 笔记页
+
+左边 `Sidebar` 固定章节列表，中间 `.main` 是正文（`max-width: 640px`），右边是 `TocTicks` 目录刻度。屏幕宽 ≤860px 时隐藏顶栏，换成 `NotesMobileBar` 的顶部胶囊：点开是章节抽屉。
+
+## 首页与博客
+
+首页 `.home-main` 单列 576px、上方留白 144px；博客列表 `.blog-main`，文章页 `.blog-post-main` 640px。两者共用 `SiteHeader` 和 `SiteFooter`。
+
+## 页脚贴底
+
+`.page-enter` 是 flex 纵向容器、最小高度 100vh，`main` 吃掉剩余空间，页脚自然落在视口底部。
+
+```css
+.page-enter { display: flex; flex-direction: column; min-height: 100vh; }
+.page-enter > main { flex: 1 0 auto; min-width: 0; width: 100%; }
+```
+
+`width: 100%` 不能省：`.blog-post-main` 带 `margin: 0 auto`，在 flex 列里不再拉伸，会缩成内容宽度、把移动端撑出横向滚动。

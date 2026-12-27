@@ -1,0 +1,36 @@
+# Notan
+
+> 以排版为先的个人笔记与博客主题站点。中文内容为主。
+
+## 页面
+- [首页](/)：站点简介、社交链接
+- [笔记](/notes/)：从 Token 到动效的设计系统配置教程（13 章）
+- [博客](/blog/)：文章列表（当年），更早的在 [/blog/archived/](/blog/archived/)
+- [絮语](/bits/)：短句
+- [友链](/friends/)：朋友们的站点
+- [RSS](/rss.xml)
+
+## 章节
+[色彩](/notes/color/) — 颜色分三层：全局变量、章节色、封面天空色板。改颜色之前先判断要动的是哪一层。
+[组件](/notes/components/) — 站点由一组小组件拼成，样式都写在 `app/globals.css`，组件文件只负责结构和交互。
+[反馈](/notes/feedback/) — 反馈有两处：文章底部的点赞，和空章节的催更。
+[Hello](/notes/) — 这本笔记用的是 **Notan** 主题：文章和絮语是内容文件，站点级的东西全在仓库里的几个文件里。页面上的标题、导航、页脚、章节、作者，都是从这些文件读出来的——改文件，重新构建，就改完了。
+[图标](/notes/icons/) — 全站只用一个图标库：**lucide-react**。组件里直接 import，尺寸用 13–16，`strokeWidth` 用 1.6–1.8。
+[信息架构](/notes/information-architecture/) — 路由就是目录结构，用的是 Next.js App Router，全部 `trailingSlash`。
+[布局](/notes/layout/) — 整站就三种布局：顶栏、笔记三栏、博客单栏。
+[动效](/notes/motion/) — 动效统一用 CSS 过渡和三个缓动变量，没有引入动画库。
+[Token](/notes/tokens/) — 颜色和尺寸的起点是 CSS 变量。全局变量都在 `app/globals.css` 的开头：`:root` 是浅色，`:root[data-theme="dark"]` 只覆盖同名变量。
+[字体排版](/notes/typography/) — 正文样式集中在 `app/globals.css` 的 `.prose`：`max-width: 640px`、`16px / 28px`、颜色 `var(--muted)`。层级主要靠字号和间距，不
+[Wording](/notes/wording/) — 能配置的文案都在 `site.config.yaml`，剩下的散在组件里。
+
+## 文章
+[Style Guide](/blog/style-guide/) — 博客里会出现的排版元素，都在这一页里预览。
+[缓动曲线的直觉](/blog/easing-intuition/) — 为什么同样 200ms，有的动画轻快，有的却像拖泥带水。
+[玻璃拟态的三个层次](/blog/glass-layers/) — 透明、模糊、描边，少一层都像塑料。
+[排版里的空格与节奏](/blog/spacing-rhythm/) — 没有分隔线，也能看出谁和谁是一组。
+[为什么写设计笔记](/blog/why-design-notes/) — 写下来，才知道自己到底懂不懂。
+[重做个人站的一年](/blog/one-year-personal-site/) — 从博客模板到自己的设计系统。
+[从零搭建设计系统](/blog/design-system-from-zero/) — Token、组件和一点点耐心。
+[我的 2024 阅读清单](/blog/reading-list-2024/) — 几本关于排版、设计和写作的书。
+[用 CSS 画出玻璃质感](/blog/css-glass-texture/) — 从 backdrop-filter 到内高光。
+[第一次做独立产品](/blog/first-indie-product/) — 从想法到上线，少一点完美主义。

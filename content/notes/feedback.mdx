@@ -1,0 +1,32 @@
+反馈有两处：文章底部的点赞，和空章节的催更。
+
+## 点赞
+
+`components/LikeRow.tsx`。拇指默认只显示图标，鼠标移上去才展开数字（`.like-count` 的 `max-width` 从 0 过渡到具体宽度）；点一下变成实心——lucide 图标上就是 `fill="currentColor"`。
+
+数字写在组件 state 里（709 / 710），没有接后端；要改初始值就在这里改。
+
+## 点踩：开关
+
+`site.config.yaml` 的 `feedback.blockDislike` 控制点踩：
+
+```yaml
+feedback:
+  # true = 只能看不能点（和 cuvii 一样）
+  # false = 和点赞一样，可以点、hover 时显示自己的数字
+  blockDislike: true
+```
+
+`true` 时点踩像 cuvii 那样躲鼠标：指针靠近到 20px 以内，点踩按钮会从胶囊里分离出去（胶囊收缩成只剩点赞和数字、分隔线淡出），自己变成一颗带边框的悬浮圆钮，往外弹开（68px 起、带 12° 旋转和回弹）；连躲三次会冒一句吐槽，3.6 秒没人靠近再归位。它没有数字，也点不到。`false` 时它和点赞一样：hover 显示数量，点击变实心并 +1。
+
+## 催更
+
+`components/UrgeButton.tsx`。空章节底部的「催更 37」，点一下加一并变成实心，数字之后会一直显示。计数同样只是前端的本地 state。
+
+## 数字动画
+
+两处计数都用 `@number-flow/react` 的 `<NumberFlow>`，数字变化时有上下滚动的动画。
+
+## 什么时候不显示
+
+点赞的数字平时不占位、不显眼；只有 hover 或键盘聚焦时才出现，避免页面底部全是数字。

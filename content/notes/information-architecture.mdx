@@ -1,0 +1,21 @@
+路由就是目录结构，用的是 Next.js App Router，全部 `trailingSlash`。
+
+| 地址 | 文件 | 内容 |
+| --- | --- | --- |
+| `/` | app/page.tsx | 首页 |
+| `/notes/` | app/notes/page.tsx | 笔记首页（如何配置） |
+| `/notes/<slug>/` | app/notes/[slug]/page.tsx | 章节 |
+| `/blog/` | app/blog/page.tsx | 今年的文章 |
+| `/blog/<slug>/` | app/blog/[slug]/page.tsx | 一篇文章 |
+| `/blog/archived/` | app/blog/archived/page.tsx | 归档 |
+| `/bits/` | app/bits/page.tsx | 絮语 |
+| `/search/` | app/search/page.tsx | 搜索 |
+| `/admin` | app/admin/ | 后台编辑 |
+
+## 导航与归档
+
+顶栏导航来自 `site.config.yaml` 的 `nav`。博客首页只列今年的文章，更早的自动进归档——日期写在文章 frontmatter 里，不用手动搬。
+
+## RSS 与 sitemap
+
+首页、笔记、博客、絮语各有一份 RSS（`app/rss.xml/route.ts` 等），sitemap 和 robots 由 `app/sitemap.ts`、`app/robots.ts` 生成，跟着文章和章节自动更新。

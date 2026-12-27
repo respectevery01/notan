@@ -1,0 +1,162 @@
+# Notan 主题配置（修改后需要重新构建生效）
+
+theme:
+  name: Notan
+  description: 以排版为先的笔记与博客主题
+
+site:
+  # 顶栏左侧品牌名
+  title: Notan
+  description: 记录对界面与设计的思考。
+  since: 2026
+  # 作者名：Hello 页签名、博客署名默认值
+  author: Jask
+  # 顶栏语言切换按钮（多语言还没做，默认关闭；开启也只是个摆设）
+  langSwitch: false
+
+# 顶栏中间导航（可增删条目）
+nav:
+  - text: 笔记
+    href: /notes/
+  - text: 博客
+    href: /blog/
+  - text: 絮语
+    href: /bits/
+  - text: 友链
+    href: /friends/
+  - text: 书架
+    href: /books/
+
+# 页脚
+footer:
+  copyright: "© Notan since 2026"
+  links:
+    - text: RSS
+      href: /rss.xml
+      icon: rss
+  # 第二行小字（支持多条）
+  meta:
+    - text: 隐私政策与服务条款
+      href: /legal/
+  # 备案信息（可选；填了才显示；也可在 /admin 的「备案」tab 里改，改完即时生效）
+  beian:
+    icp:
+      text: ""               # 例：鄂ICP备2026000000号
+      href: ""               # 留空默认 https://beian.miit.gov.cn/
+    mps:
+      text: ""               # 例：鄂公网安备 42010602000000号
+      href: ""               # 留空按 text 里的数字自动拼 recordcode 链接
+
+# 目录刻度条（右侧小刻度 TOC）
+toc:
+  gap: 26
+  edge: 70
+
+# 首页
+home:
+  title: 设计笔记
+  # 首页「现在」一行状态（留空则不显示）
+  now: 正在整理 Notan 主题的文档与示例。
+  bio:
+    - 把界面拆开，讲清楚每个决定。
+    - 从 Token 到动效，逐步搭建自己的设计系统。
+    - 不断学习，无限进步。
+  journey:
+    - when: 2024 — 现在
+      title: 独立开发者
+      place: 设计系统 · 内容站
+    - when: 2021 — 2024
+      title: 前端工程师 · 某互联网公司
+      place: 杭州
+    - when: 2017 — 2021
+      title: 某某大学
+      place: 计算机科学与技术 学士 · 杭州
+  # 居住地（首页地图 + 天气）
+  place:
+    city: 武汉
+    lat: 30.5928
+    lng: 114.3055
+  about:
+    - 这是一份持续更新的设计笔记：每章讲一个主题，尽量用可交互的例子把细节说清楚。
+    - 从字体排版、色彩、图标到动效，内容会一直补下去。
+  # 在读书影音 / 器物（首页「在读」区块）
+  shelf:
+    - label: 在读
+      items:
+        - Robert Bringhurst《The Elements of Typographic Style》
+        - W3C《中文排版需求》
+    - label: 在用
+      items:
+        - Notan 主题本身
+        - lucide-react 图标集
+  # 「开始阅读」旁边的一排链接（放社交媒体）
+  links:
+    - text: GitHub
+      href: https://github.com/respectevery01
+      icon: github
+    - text: 推特
+      href: https://x.com/jask_don
+      icon: x
+    - text: 邮箱
+      href: mailto:hi@jask.dev
+      icon: mail
+    - text: RSS
+      href: /rss.xml
+      icon: rss
+
+# 友链（/friends/）
+friends:
+  - name: Whono
+    url: https://astro.whono.me/
+    desc: 一个极简双栏 Astro 主题的展示站
+  - name: SkyWT
+    url: https://skywt.cn/
+    desc: SkyWT 的网站.
+
+# 絮语页的年份筛选
+bits:
+  # 最近几年各给一个按钮（含今年）；更早的统一进「更早」。默认 2 = 今年 + 去年
+  years: 2
+
+# 反馈按钮
+feedback:
+  # 点踩：true = 不让点（和 cuvii 一样，只有图标）；false = 和点赞一样计数
+  blockDislike: true
+
+# 统计（留空的项不加载）
+analytics:
+  umami:
+    src: https://www.wyt.icu/script.js
+    websiteId: d7261c39-90d9-4c5c-abb5-02ded5fa4507
+  # Google Analytics 4 衡量 ID（G-XXXXXXX）
+  ga4: ""
+  # Microsoft Clarity 项目 ID
+  clarity: ""
+
+# 书架（/books/）：status = reading 在读 / read 读过 / want 想读
+books:
+  - title: The Elements of Typographic Style
+    author: Robert Bringhurst
+    status: reading
+    year: 1992
+    note: 常翻的排版参考。
+    cover: /books/elements-of-typographic-style.jpg
+    favorite: true
+  - title: 中文排版需求
+    author: W3C
+    status: reading
+    note: clreq，中文排版的规范文档。
+  - title: Practical Typography
+    author: Matthew Butterick
+    status: read
+    cover: /books/practical-typography.jpg
+    link: https://practicaltypography.com/
+  - title: Web Design is 95% Typography
+    author: Oliver Reichenstein
+    status: read
+    link: https://ia.net/topics/the-web-is-all-about-typography-period
+  - title: Web Typography
+    author: Richard Rutter
+    status: want
+    cover: /books/web-typography.jpg
+    link: https://book.webtypography.net/

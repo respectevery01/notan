@@ -1,0 +1,25 @@
+站点由一组小组件拼成，样式都写在 `app/globals.css`，组件文件只负责结构和交互。
+
+## 主要组件
+
+| 组件 | 文件 | 作用 |
+| --- | --- | --- |
+| SiteHeader | components/SiteHeader.tsx | 顶栏、导航、搜索 |
+| SiteFooter | components/SiteFooter.tsx | 页脚 |
+| ThemeToggle | components/ThemeToggle.tsx | 亮/暗切换 |
+| TocTicks | components/TocTicks.tsx | 右侧目录刻度 |
+| NotesMobileBar | components/NotesMobileBar.tsx | 移动端章节抽屉 |
+| LikeRow | components/LikeRow.tsx | 文章底部点赞 |
+| UrgeButton | components/UrgeButton.tsx | 空章节催更 |
+| TypographyDock | components/TypographyDock.tsx | 阅读 dock |
+| HeroSky | components/HeroSky.tsx | 章节封面画布 |
+
+## 改哪里
+
+- 底部反馈按钮的文字和样式 → `LikeRow.tsx` 与 `.like-row`
+- 目录刻度的位置 → `site.config.yaml` 的 `toc.gap` 与 `toc.edge`
+- 顶栏的导航项 → `site.config.yaml` 的 `nav`
+
+## 加新组件
+
+放进 `components/`，客户端状态组件记得写 `"use client"`；颜色用 `var(--*)` 变量而不是写死值，图标从 lucide-react 取。

@@ -1,0 +1,112 @@
+---
+title: "Style Guide"
+date: 2026-12-20
+category: "指南"
+excerpt: "博客里会出现的排版元素，都在这一页里预览。"
+---
+
+这是一篇样式指南，用来预览博客文章里会出现的各种排版元素。每新增一个样式，就在这里看一眼它在亮色与暗色下的实际效果。
+
+## 正文
+
+正文使用 16px 字号、1.75 行高，文字是 76% 的墨色。段落之间留 1em 段距，不靠分隔线分组。
+
+行内可以出现 **加粗**、*斜体*、~~删除线~~、`行内代码`、[链接](https://www.w3.org/TR/clreq/)，以及 <mark>高亮文本</mark>。链接默认带浅色下划线，悬停时下划线颜色加深。带脚注的句子像这样[^1]。
+
+[^1]: 这是脚注内容，自动收集在文末。
+
+## 标题
+
+### 三级标题用于长文里的小节
+
+三级标题 17px、550 字重，和正文之间靠 1.6em 的上边距拉开层次。
+
+## 列表
+
+- 列表项之间保持 4px 间距
+- 需要强调时用 **加粗**
+- 行内代码写作 `font-weight: 550`
+  - 嵌套列表缩进一级
+  - 第二项
+
+1. 有序列表第一项
+2. 有序列表第二项
+3. 有序列表第三项
+
+任务列表：
+
+- [x] 写第一篇笔记
+- [x] 做出排版 dock
+- [ ] 写完整本笔记
+
+## 引用与提示
+
+> 排印不是装饰。它决定读者先看到什么，以及是否愿意读下去。
+
+> [!NOTE]
+> 这是一条 NOTE 提示，用来说明一个补充信息。
+
+> [!TIP]
+> 这是一条 TIP 提示，给一个小技巧。
+
+> [!WARNING]
+> 这是一条 WARNING 提示，提醒可能踩的坑。
+
+## 折叠
+
+<details>
+<summary>点开看一段补充说明</summary>
+
+折叠块里的内容默认隐藏，`<summary>` 就是标题。可以用来放长代码或附录。
+
+</details>
+
+## 代码块
+
+```css
+.card {
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(20, 20, 19, .08);
+  color: var(--ink);
+}
+```
+
+```ts
+type Notan = {
+  title: string;
+  date: string;
+};
+
+const note: Notan = { title: "Style Guide", date: "2026-12-20" };
+console.log(note.title);
+```
+
+## 表格
+
+| 元素 | 支持 | 说明 |
+| --- | --- | --- |
+| 表格 | yes | remark-gfm |
+| 任务列表 | yes | remark-gfm |
+| 脚注 | yes | remark-gfm |
+| Callout | yes | remark 插件 |
+
+## 图片
+
+![给活字印刷机上墨的手（图片来自 Pexels）](/img/style-guide/press-ink.jpg)
+
+图片按文章宽度铺满，说明文字显示在下方。
+
+<div className="gallery">
+  <figure>
+    <img src="/img/style-guide/press-detail.jpg" alt="印刷机的机械细节" loading="lazy" decoding="async" />
+    <figcaption>双图 gallery 左：印刷机的机械细节</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/style-guide/desk.jpg" alt="一张干净的书桌" loading="lazy" decoding="async" />
+    <figcaption>双图 gallery 右：一张干净的书桌</figcaption>
+  </figure>
+</div>
+
+## 收尾
+
+样式变更时，把例子补进这篇 Style Guide，并在亮色、暗色和移动端各看一遍。

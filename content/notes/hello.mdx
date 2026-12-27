@@ -1,0 +1,144 @@
+这本笔记用的是 **Notan** 主题：文章和絮语是内容文件，站点级的东西全在仓库里的几个文件里。页面上的标题、导航、页脚、章节、作者，都是从这些文件读出来的——改文件，重新构建，就改完了。
+
+下面按「改哪里 → 怎么改」的顺序过一遍。全部是纯文本，用编辑器或后台都能改。
+
+## 站点配置
+
+站点名、描述、导航、页脚和目录刻度，都写在根目录的 `site.config.yaml` 里。它是整站唯一的配置源：
+
+```yaml
+theme:
+  name: Notan
+  description: 以排版为先的笔记与博客主题
+
+site:
+  title: Notan
+  description: 记录对界面与设计的思考。
+  since: 2026
+  author: Jask
+
+nav:
+  - text: 笔记
+    href: /notes/
+  - text: 博客
+    href: /blog/
+  - text: 絮语
+    href: /bits/
+
+home:
+  links:
+    - text: GitHub
+      href: https://github.com/respectevery01
+      icon: github
+    - text: RSS
+      href: /rss.xml
+      icon: rss
+
+footer:
+  copyright: "© Notan since 2026"
+  links:
+    - text: RSS
+      href: /rss.xml
+      icon: rss
+  meta: []
+
+toc:
+  gap: 26
+  edge: 70
+```
+
+> [!TIP]
+> 改完 YAML 不会立刻生效：开发时需要重启，线上要重新构建一次。
+
+## 导航与页脚
+
+`nav` 是顶栏中间的链接，按顺序写 `text` 和 `href`，增删条目就是改这个数组。页脚三样东西：`copyright` 版权行，`links` 右侧链接，`meta` 第二行小字（备案号之类）。
+
+首页的标题、简介、我的旅程、关于本站都在 `home` 里（`title` / `bio` / `journey` / `about`）。首页「开始阅读」旁边那一排链接来自 `home.links`，一般放社交媒体。每项写 `text`、`href`，可选 `icon`（`github` / `x` / `rss` / `mail` / `link`，不写会按链接自动猜）；链接前有平台图标，后面自动带一个外链箭头。
+
+页脚链接可以带 `icon` 字段，目前认识 `rss`、`mail`、`link`；悬停时图标会有一个小幅的弹性动画。
+
+```yaml
+footer:
+  copyright: "© Notan since 2026"
+  links:
+    - text: RSS
+      href: /rss.xml
+      icon: rss
+  meta:
+    - text: 备案号 XXXXXXXXX
+      href: https://beian.miit.gov.cn/
+```
+
+## 写文章
+
+一篇文章是 `content/blog/` 下的一个 `.mdx` 文件，文件名就是网址里的 slug。开头写四行 frontmatter：标题、日期、分类、摘要。
+
+```md
+---
+title: 用 CSS 画出玻璃质感
+date: 2026-12-20
+category: 视觉
+excerpt: 从 backdrop-filter 到内高光。
+---
+
+正文从这里开始，支持 Markdown 与 MDX。
+```
+
+正文就是 Markdown：`**粗体**`、`行内代码`、表格、任务列表、脚注、围栏代码块都能用；代码块会自动带语言标签、复制按钮、行号和 Shiki 高亮。
+
+提示有三种写法：
+
+```md
+> [!NOTE]
+> 这是 Note 提示。
+
+> [!TIP]
+> 这是 Tip 提示。
+
+> [!WARNING]
+> 这是 Warning 提示。
+```
+
+图片用 `![说明](地址)` 写，会自动生成 figure 和下方说明；两张图放进 `<div className="gallery">` 里就是双图并排。还可以直接写 Markdown 不支持的 JSX，比如 `<details>` 折叠块。
+
+## 写絮语
+
+絮语在 `/bits/`，数据只有一个 `content/bits.json` 数组：
+
+```json
+[
+  {
+    "id": "b-001",
+    "date": "2026-12-27",
+    "text": "一句短句。"
+  }
+]
+```
+
+懒得改 JSON 可以用命令行：`npm run new:bit -- "一句话的观察"`，它会自动取下一个编号、写当天日期，并插到列表最前面。
+
+絮语页顶部有年份筛选（全部 / 最近几年 / 更早），显示几年由 `site.config.yaml` 的 `bits.years` 决定，默认 2 = 今年 + 去年。
+
+## 章节与图标
+
+左侧栏的笔记章节来自 `lib/chapters.ts`，每条只有三项：`slug`、`label`、`color`（一个 oklch 颜色）。
+
+```ts
+export const CHAPTERS = [
+  { slug: "typography", label: "字体排版", color: "oklch(0.59 0.08 266)" },
+];
+```
+
+章节图标统一用 lucide，映射写在 `lib/chapterIcons.ts`：键是 slug，值是图标组件。章节正文是 `content/notes/` 下的同名 `.mdx` 文件，写法和博客一样；没有正文文件的章节会显示「这章还没写完」和一个催更按钮。
+
+## 作者信息
+
+作者写在 `site.config.yaml` 的 `site.author`，默认是 `Jask`。它会用在 Hello 页的签名和博客文章的署名上；某篇文章想换作者，在它的 frontmatter 里写 `author` 覆盖即可。
+
+## 构建与后台
+
+开发时用 `npm run dev`，上线前 `npm run build`。不想手改文件也可以开 `/admin`：里面有配置、文章、絮语三个标签页，保存的是同样的文件，改完仍然要重新构建才生效。
+
+> [!WARNING]
+> `/admin` 只在本地或局域网可访问，没有登录；别把它直接暴露在公网上。

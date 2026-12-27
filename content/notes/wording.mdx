@@ -1,0 +1,27 @@
+能配置的文案都在 `site.config.yaml`，剩下的散在组件里。
+
+## 站点文案
+
+```yaml
+site:
+  title: Notan
+  description: 记录对界面与设计的思考。
+nav:
+  - text: 笔记
+    href: /notes/
+footer:
+  copyright: "© Notan since 2026"
+```
+
+`site.title` 是最左上角的品牌名，`site.description` 会进 `<meta name="description">`，`nav[].text` 与 `footer.links[].text` 是导航和页脚链接的文字。
+
+## 章节名
+
+`lib/chapters.ts` 的 `label` 同时是侧栏名字和章节页的 h1；改一处就够了。
+
+## 组件里的文案
+
+「这章还没写完」「这章有帮助到你吗？」「找到 N 条结果」这些写在 TSX 里，直接搜文字改。改的时候记得连 `aria-label` 和 `placeholder` 一起改。
+
+> [!TIP]
+> 界面文字统一用中文，别中英夹杂；像「保存中…」后面的省略号也尽量统一成全角。

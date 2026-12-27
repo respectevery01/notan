@@ -1,0 +1,27 @@
+全站只用一个图标库：**lucide-react**。组件里直接 import，尺寸用 13–16，`strokeWidth` 用 1.6–1.8。
+
+## 章节图标
+
+`lib/chapterIcons.ts` 是一张 slug 到图标的映射，侧栏和移动端抽屉都从这里取；没登记的章节回退到 `Smile`。
+
+```ts
+export const CHAPTER_ICONS: Record<string, LucideIcon> = {
+  typography: Type,
+  color: Palette,
+  icons: Shapes,
+};
+```
+
+> [!WARNING]
+> lucide-react 新版没有品牌图标（Github、Twitter 之类都已移除），import 不存在的名字会直接让构建失败。
+
+## 其它场合的图标
+
+| 位置 | 图标 | 文件 |
+| --- | --- | --- |
+| Callout 提示 | Info / Lightbulb / TriangleAlert | components/CalloutQuote.tsx |
+| 代码块复制 | Copy / Check | components/CodePre.tsx |
+| 点赞、催更 | ThumbsUp / ThumbsDown | components/LikeRow.tsx |
+| 阅读 dock | Ruler / RotateCcw | components/TypographyDock.tsx |
+
+想换图标就改这几处的 import，样式走 `currentColor`，颜色会跟着文字走。

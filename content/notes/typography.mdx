@@ -1,0 +1,28 @@
+正文样式集中在 `app/globals.css` 的 `.prose`：`max-width: 640px`、`16px / 28px`、颜色 `var(--muted)`。层级主要靠字号和间距，不靠颜色。
+
+## 两级标题
+
+```css
+.prose h2 { font-size: 22px; line-height: 1.4; font-weight: 550; margin-top: 2.2em; }
+.prose h3 { font-size: 17px; font-weight: 550; margin-top: 1.6em; }
+```
+
+标题的字重统一 550，比正文粗半档就够；不要用 700，页面会显得吵。段距靠 `margin-top` 拉开，不画分隔线。
+
+## 字体栈
+
+body 用无衬线（Inter → system-ui → PingFang SC）；首页和页脚版权用另一套衬线 `--serif`（Source Serif 4 → Noto Serif SC → Georgia）。
+
+```css
+:root {
+  --serif: "Source Serif 4", "Noto Serif SC", "Noto Serif CJK SC",
+    "Source Han Serif SC", "Songti SC", Georgia, serif;
+}
+```
+
+## 用右下角的 dock 试
+
+「预设 / 字体 / 字号 / 行宽 / 辅助线」会实时给 `<article>` 写 `--typo-*` 变量，只影响当前页面，刷新就恢复。调到满意之后，把数值写回 `.prose` 规则。
+
+> [!TIP]
+> 打开「辅助线」会画出页面的版心、行高和段距，能直接看出行宽是不是太宽。
