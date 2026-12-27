@@ -25,6 +25,7 @@
   <a href="#project-structure">Structure</a> ·
   <a href="#deployment">Deployment</a> ·
   <a href="#roadmap">Roadmap</a> ·
+  <a href="#contributing">Contributing</a> ·
   <a href="#license">License</a>
 </p>
 
@@ -343,6 +344,10 @@ Import the repository into Vercel — it detects Next.js and builds with `npm ru
 - [ ] Search: Cmd / Ctrl + K shortcut and fuzzy matching
 - [ ] Image lightbox for article images
 - [ ] Pagination for `/blog/` and `/bits/`
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first — setup, the pre-PR checks, and the house rules that keep the theme config-driven and typography-first. Short version: open an issue before redesigning anything visual, keep one concern per pull request, update both READMEs when docs change, and run `npm run build` before submitting.
 
 ## License
 

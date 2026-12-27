@@ -25,6 +25,7 @@
   <a href="#目录结构">目录结构</a> ·
   <a href="#部署">部署</a> ·
   <a href="#路线图">路线图</a> ·
+  <a href="#贡献">贡献</a> ·
   <a href="#许可">许可</a>
 </p>
 
@@ -343,6 +344,10 @@ npm run cf:deploy           # opennextjs-cloudflare deploy
 - [ ] 搜索：Cmd / Ctrl + K 快捷键与模糊匹配
 - [ ] 文章图片灯箱
 - [ ] `/blog/` 与 `/bits/` 分页
+
+## 贡献
+
+先读 [CONTRIBUTING.zh.md](CONTRIBUTING.zh.md) —— 里面写了本地启动、PR 前的检查，以及让主题保持配置驱动、排版优先的几条约定。简短版：任何视觉改动先开 issue，一个 PR 只做一件事，改文档时中英 README 一起更，提交前跑 `npm run build`。
 
 ## 许可
 
