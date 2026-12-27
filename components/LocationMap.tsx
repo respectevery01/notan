@@ -72,6 +72,25 @@ function MapCanvas({ lat, lng }: { lat: number; lng: number }) {
 
 export default function LocationMap({ city, lat, lng }: Props) {
   const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState({ city, lat, lng });
+
+  // The page is static; pick up a place changed at runtime (local admin) without a rebuild.
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/place/", { cache: "no-cache" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (!alive || !j?.ok || !j.place) return;
+        const p = j.place;
+        if (p.city !== city || p.lat !== lat || p.lng !== lng) {
+          setPlace({ city: p.city, lat: p.lat, lng: p.lng });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [city, lat, lng]);
 
   useEffect(() => {
     if (!open) return;
@@ -90,8 +109,8 @@ export default function LocationMap({ city, lat, lng }: Props) {
   return (
     <>
       <div className="map-card">
-        <MapCanvas lat={lat} lng={lng} />
-        <span className="map-city">{city}</span>
+        <MapCanvas lat={place.lat} lng={place.lng} />
+        <span className="map-city">{place.city}</span>
         <button
           type="button"
           className="map-expand"
@@ -105,10 +124,10 @@ export default function LocationMap({ city, lat, lng }: Props) {
 
       {open &&
         createPortal(
-          <div className="map-overlay" role="dialog" aria-modal="true" aria-label={`${city}地图`}>
+          <div className="map-overlay" role="dialog" aria-modal="true" aria-label={`${place.city}地图`}>
             <div className="map-card map-full">
-              <MapCanvas lat={lat} lng={lng} />
-              <span className="map-city">{city}</span>
+              <MapCanvas lat={place.lat} lng={place.lng} />
+              <span className="map-city">{place.city}</span>
               <button
                 type="button"
                 className="map-expand"
