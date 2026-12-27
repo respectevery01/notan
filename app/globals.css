@@ -1669,3 +1669,17 @@ button.home-random:hover .home-ico { opacity: 1; transform: rotate(-12deg) scale
 /* footer: ICP / MPS beian row */
 .site-ft-meta a { display: inline-flex; align-items: center; gap: 4px; }
 .beian-ic { width: 14px; height: 14px; position: relative; top: -1px; opacity: .9; flex: none; }
+
+/* 404 ---------------------------------------------------------------- */
+.nf-main { max-width: 576px; margin: 0 auto; padding: 132px 18px 96px; }
+.nf-code { margin: 0 0 12px; font-family: var(--serif); font-size: 60px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.nf-h1 { margin: 0 0 10px; font-family: var(--serif); font-size: 26px; line-height: 36px; font-weight: 550; color: var(--ink); }
+.nf-lede { margin: 0 0 28px; font-size: 14px; line-height: 22px; color: var(--subtle); }
+.nf-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.nf-actions .home-pill { margin-right: 0; }
+.nf-link { font-size: 13px; line-height: 20px; color: var(--subtle); text-decoration: none; transition: color .16s var(--ease-snappy); }
+.nf-link:hover { color: var(--ink); }
+@media (max-width: 560px) {
+  .nf-main { padding: 96px 18px 72px; }
+  .nf-code { font-size: 48px; }
+}
