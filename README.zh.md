@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/readme/hero-devices.jpg" width="1200" alt="Notan 首页在笔记本、平板与手机上的样子" />
+</p>
+
+<p align="center">
   <img src="assets/readme/home-light.png" width="49%" alt="Notan 首页（浅色）" />
   <img src="assets/readme/home-dark.png" width="49%" alt="Notan 首页（深色）" />
 </p>

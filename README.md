@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/readme/hero-devices.jpg" width="1200" alt="Notan home page shown on a laptop, tablet and phone" />
+</p>
+
+<p align="center">
   <img src="assets/readme/home-light.png" width="49%" alt="Notan home page in light mode" />
   <img src="assets/readme/home-dark.png" width="49%" alt="Notan home page in dark mode" />
 </p>
