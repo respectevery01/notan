@@ -224,6 +224,7 @@ slug 对应 `lib/chapters.ts` 里的章节表；写法与博客一样（Markdown
 | :--- | :--- |
 | `npm run dev` | 开发服务器 `http://localhost:8103` |
 | `npm run build` / `npm start` | 构建 / 启动生产服务器（端口 8103） |
+| `npm run cf:build` / `npm run cf:deploy` | 构建 / 部署到 Cloudflare Workers（OpenNext） |
 | `npm run check:prod-artifacts` | 校验 sitemap / robots / canonical / og:url |
 | `npm run new:bit -- "…"` | 新增一条絮语 |
 | `npm run favicons` | 抓取友链站点 favicon 到 `public/friends/<host>.png` |
@@ -268,12 +269,32 @@ cuvii-next/
 
 ## 部署
 
+### 自托管（Node）
+
 ```bash
-SITE_URL=https://your.domain npx next build
+SITE_URL=https://your.domain npm run build
 npm start        # 监听 0.0.0.0:8103
 ```
 
-站点用 systemd 常驻，反向代理到 8103 端口即可。
+站点用 systemd 常驻，反向代理到 8103 端口即可；`/admin` 控制台在这一模式下可用（仅本地 / 内网访问）。
+
+### Cloudflare Workers
+
+仓库已带 OpenNext（`@opennextjs/cloudflare`）配置：`wrangler.jsonc` + `open-next.config.ts`。
+
+```bash
+npx wrangler login          # 或设置 CLOUDFLARE_API_TOKEN
+npm run cf:build            # opennextjs-cloudflare build
+npm run cf:deploy           # opennextjs-cloudflare deploy
+```
+
+- 站点是 SSG，用 `staticAssetsIncrementalCache` 把预渲染页面直接放 Workers Static Assets，Worker 只跑 `/api/*`
+- 把 `wrangler.jsonc` 的 `vars.SITE_URL` 改成你的地址（canonical / sitemap / RSS 用）
+- Worker 名 `notan`，不绑定 D1 / KV / R2，与其他项目完全隔离
+- `/admin` 的后台写入依赖本地文件系统，Worker 上不可用（Host 校验本就会拒绝非本地来源）
+- `next.config.mjs` 会把居住地 / 备案信息打包进 `process.env.NOTAN_BOOT`，供没有文件系统的运行环境读取
+
+线上：https://notan.2849288402.workers.dev
 
 ## 许可
 
