@@ -4,8 +4,11 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "notan.jask.dev", "custom_domain": true }
+  ],
   "vars": {
-    "SITE_URL": "https://notan.2849288402.workers.dev"
+    "SITE_URL": "https://notan.jask.dev"
   },
   "assets": {
     "directory": ".open-next/assets",

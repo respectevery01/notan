@@ -1,25 +1,27 @@
 <p align="center">
-  <img src="assets/readme/home-light.png" width="49%" alt="Notan 首页（浅色）" />
-  <img src="assets/readme/home-dark.png" width="49%" alt="Notan 首页（深色）" />
+  <img src="assets/readme/home-light.png" width="49%" alt="Notan home page in light mode" />
+  <img src="assets/readme/home-dark.png" width="49%" alt="Notan home page in dark mode" />
 </p>
 
 <h1 align="center">Notan</h1>
 
 <p align="center">
-  <b>以排版为先的笔记与博客主题。</b><br />
-  笔记、博客、絮语、书架、友链与搜索——Next.js App Router + MDX，一份 YAML 配置驱动。
+  <b>A typography-first theme for notes and a blog.</b><br />
+  Notes, blog, bits, bookshelf, friends and search — Next.js App Router + MDX, driven by one YAML file.
 </p>
 
 <p align="center">
-  <a href="#功能">功能</a> ·
-  <a href="#开始">开始</a> ·
-  <a href="#配置">配置</a> ·
-  <a href="#内容">内容</a> ·
-  <a href="#本地控制台">控制台</a> ·
-  <a href="#命令">命令</a> ·
-  <a href="#目录结构">目录结构</a> ·
-  <a href="#部署">部署</a> ·
-  <a href="#许可">许可</a>
+  <a href="https://notan.jask.dev">Live</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#content">Content</a> ·
+  <a href="#local-admin">Admin</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#project-structure">Structure</a> ·
+  <a href="#deployment">Deployment</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#license">License</a>
 </p>
 
 <p align="center">
@@ -29,53 +31,57 @@
   <img src="https://img.shields.io/badge/License-MIT-2F3741" alt="License: MIT" />
 </p>
 
-Notan 是一个以排版为先的个人内容站主题：章节式的设计笔记、按年归档的博客、短句流「絮语」、书架、友链，加上一套自己的设计系统（Token、字体造型、动效与排版细节）。暖白纸面、近黑文字、单一强调色，字体全部本地自托管，不依赖第三方 CDN；没有数据库，所有可调的东西都在一份 `site.config.yaml` 和几个 Markdown 文件里。
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh.md">简体中文</a>
+</p>
 
-## 功能
+Notan is a typography-first personal site theme: chapter-style design notes, a blog archived by year, a short-notes stream called Bits, a bookshelf, a friends page, and its own set of design tokens — typesetting, motion, details. Warm paper, near-black ink, a single accent; fonts are self-hosted with no third-party CDN, there is no database, and everything you are likely to change lives in `site.config.yaml` plus a handful of Markdown files.
 
-**笔记**
+## Features
 
-- 章节数据驱动：`content/notes/<slug>.mdx` 一章一篇；没有文件的章节自动显示空状态和「催更」按钮，不会出现半成品页面
-- 侧栏章节导航；桌面右侧刻度 TOC（跟随文章栏滚动）；移动端悬浮胶囊顶栏 + 章节面板
-- 章节封面：WebGL 天空——每章一套 4-stop OKLCH 色、丝绸噪声与渐变溶解，切换章节时有一道流光
-- 排版 dock：预设 / 字体 / 参数 / 断行 / 辅助线，自定义滑杆与 number-flow 数字
+**Notes**
 
-**博客**
+- Data-driven chapters: one `content/notes/<slug>.mdx` per chapter; chapters without a file show a clean empty state with an "ask for it" button instead of a half-finished page
+- Sidebar chapter navigation; tick-mark TOC on the right that follows the article column; a floating capsule bar and chapter sheet on mobile
+- Chapter hero: a WebGL sky — one 4-stop OKLCH palette per chapter, silk noise and gradient dissolve, with a streak of light when switching chapters
+- Typography dock: presets, font, parameters, line-breaking and guide lines, with custom sliders and number-flow digits
 
-- `/blog/` 只列当年文章，早期文章收进 `/blog/archived/` 并带「已归档」提示
-- MDX 正文：Shiki 高亮代码块（亮/暗双主题、语言标签、复制按钮、行号）、表格、任务列表、Callout（note / tip / warning）、图片 figure 与双图 gallery、`<details>` 折叠、删除线、`<mark>` 高亮、脚注
-- 文末上一篇 / 下一篇、参考资料列表、点赞（点踩按钮会躲鼠标）
-- 每页独立 `<title>` / description / canonical / Open Graph / Twitter 元数据；`sitemap.xml`、`robots.txt`、`llms.txt`
+**Blog**
 
-**絮语**
+- `/blog/` lists the current year; older posts move to `/blog/archived/` with an "archived" marker
+- MDX body: Shiki code blocks (light/dark themes, language label, copy button, line numbers), tables, task lists, callouts (note / tip / warning), figure images and a two-up gallery, `<details>` folding, strikethrough, `<mark>` and footnotes
+- Previous/next links, reference list, and a like row whose dislike button dodges the pointer
+- Per-page `<title>`, description, canonical, Open Graph and Twitter metadata; `sitemap.xml`, `robots.txt`, `llms.txt`
 
-- `/bits/` 短句流，按年份筛选；`npm run new:bit -- "一句话"` 自动生成 id 与当天日期
+**Bits**
 
-**书架**
+- `/bits/` — a short-notes stream with year filters; `npm run new:bit -- "one line"` adds an entry with today's date and the next id
 
-- `/books/` 分「在读 / 读过 / 想读」三组；`favorite: true` 的书单独排在顶部「最喜欢的书」（黄色马克笔高亮）
-- 没有封面图时用字体封面（章节色板取色的书脊 + 衬线标题）；`npm run covers` 可从 Open Library 抓真实封面
+**Bookshelf**
 
-**首页**
+- `/books/` grouped into Reading / Read / Want to read; a book marked `favorite: true` sits on top under "Favourite book" (yellow marker highlight)
+- Books without a cover image get a typeset cover (chapter-palette spine + serif title); `npm run covers` fetches real covers from Open Library
 
-- 统计行（章 / 篇 / 条 / 字数 / 最近更新）、「最近」、章节地图（序号 + 章节色 + 已写 ✓ / 待写 ⋯）
-- GitHub 活跃度热力图：读公开贡献数据（`/api/contributions/`，无 token，服务端缓存 6h）
-- 在读 / 在用、我的旅程
-- 居住地：maplibre-gl + CARTO 底图，中文标注，亮/暗主题自动换底图；右上角一行天气（Open-Meteo，图标 + 天气 + 温度）
-- 页脚：版权 + RSS，可选备案信息（ICP / 公安备案号 + 官方徽章）
+**Home**
 
-**外观与交互**
+- Stats line (chapters / posts / bits / words / last update), "Recent", chapter map (number + chapter colour + written ✓ / pending ⋯)
+- GitHub activity heatmap from public contributions (`/api/contributions/`, no token, 6h server cache)
+- Reading / using shelf, journey
+- Residence: maplibre-gl with a CARTO basemap, Chinese labels, light/dark styles; one-line current weather from Open-Meteo (icon + condition + temperature)
+- Footer: copyright + RSS, optional ICP / public-security beian numbers with the official badge
 
-- 亮 / 暗主题（`prefers-color-scheme` + localStorage），切换走 View Transition 圆形扩散
-- 玻璃顶栏（滚动时收成胶囊，移动端回到普通顶栏）、页面入场过渡、自定义滚动条、页脚粘底
-- 搜索页 `/search/`（构建期索引，无外部服务）、友链页 `/friends/`（favicon 自动获取，悬停可看网站截图）
+**Look and interaction**
 
-## 开始
+- Light and dark themes (`prefers-color-scheme` + localStorage) switched with a circular View Transition
+- Glass header that docks into a capsule on scroll (plain bar on mobile), page-enter transition, custom scrollbar, sticky footer
+- `/search/` (build-time index, no external service), `/friends/` (auto favicons, hover screenshot preview)
 
-需要 **Node 20+**（推荐 22）。
+## Getting started
+
+Requires **Node 20+** (22 recommended).
 
 ```bash
-git clone <本仓库> my-site
+git clone <this repo> my-site
 cd my-site
 npm install
 npm run dev        # http://localhost:8103
@@ -83,18 +89,18 @@ npm run dev        # http://localhost:8103
 npm run build && npm start
 ```
 
-构建时用 `SITE_URL` 指定站点地址（用于 canonical、Open Graph、sitemap、RSS 里的绝对链接）：
+Pass `SITE_URL` when building — it feeds canonical URLs, Open Graph, sitemap and RSS:
 
 ```bash
 SITE_URL=https://your.domain npm run build
 SITE_URL=https://your.domain npm run check:prod-artifacts
 ```
 
-不设置时会用占位域名并在构建时警告。`npm run check:prod-artifacts` 会校验 sitemap / robots / 文章页 canonical 与 og:url。
+Without it the build uses a placeholder origin and warns. `npm run check:prod-artifacts` verifies sitemap / robots / article canonical and og:url.
 
-## 配置
+## Configuration
 
-站点配置都在根目录的 `site.config.yaml`：
+Everything site-level is in `site.config.yaml`:
 
 ```yaml
 theme:
@@ -106,9 +112,9 @@ site:
   description: 记录对界面与设计的思考。
   since: 2026
   author: Jask
-  langSwitch: false     # 顶栏语言切换按钮（多语言未做，默认关闭）
+  langSwitch: false     # header language button (i18n not built yet; off by default)
 
-nav:                    # 顶栏中间导航
+nav:                    # header navigation
   - { text: 笔记, href: /notes/ }
   - { text: 博客, href: /blog/ }
   - { text: 絮语, href: /bits/ }
@@ -117,13 +123,13 @@ nav:                    # 顶栏中间导航
 
 footer:
   copyright: "© Notan since 2026"
-  links:                # 页脚右侧链接（text / href / icon: rss|mail|link）
+  links:                # text / href / icon: rss|mail|link
     - { text: RSS, href: /rss.xml, icon: rss }
-  meta:                 # 第二行小字
+  meta:                 # second small line
     - { text: 隐私政策与服务条款, href: /legal/ }
-  beian:                # 可选；填了才显示
-    icp: { text: "", href: "" }    # href 留空 → https://beian.miit.gov.cn/
-    mps: { text: "", href: "" }    # href 留空 → 按备案号数字自动拼 recordcode 链接
+  beian:                # optional; hidden when empty
+    icp: { text: "", href: "" }    # href empty → https://beian.miit.gov.cn/
+    mps: { text: "", href: "" }    # href empty → beian.gov.cn recordcode link from the digits
 
 home:
   title: 设计笔记
@@ -132,11 +138,11 @@ home:
   journey:
     - { when: 2024 — 现在, title: 独立开发者, place: 设计系统 · 内容站 }
   about: [这是一份持续更新的设计笔记……]
-  shelf:                # 在读 / 在用
+  shelf:                # reading / using
     - { label: 在读, items: ["Robert Bringhurst《The Elements of Typographic Style》"] }
-  links:                # 「开始阅读」旁的社交链接
+  links:                # social links next to the "start reading" pill
     - { text: GitHub, href: https://github.com/…, icon: github }
-  place:                # 居住地 + 天气
+  place:                # residence + weather
     { city: 武汉, lat: 30.58333, lng: 114.26667 }
 
 books:
@@ -155,27 +161,27 @@ analytics:
   clarity: ""
 ```
 
-| 字段 | 作用 |
+| Key | What it does |
 | :--- | :--- |
-| `site.*` | 站点名、描述、起始年、作者署名、顶栏语言按钮开关 |
-| `nav` | 顶栏导航 |
-| `footer` | 版权、链接（带图标）、第二行小字、ICP / 公安备案 |
-| `home.*` | 首页全部文案、在读 / 在用、社交链接、居住地坐标 |
-| `books` | 书架条目（`status`: reading / read / want） |
-| `friends` | 友链 |
-| `toc` | 右侧刻度目录与文章栏间距、距视口右缘留白 |
-| `analytics` | Umami / GA4 / Clarity，留空不加载 |
+| `site.*` | Site name, description, start year, author byline, header language button |
+| `nav` | Header navigation |
+| `footer` | Copyright, links (with icons), second line, ICP / security beian |
+| `home.*` | All home copy, shelf, social links, residence coordinates |
+| `books` | Bookshelf entries (`status`: reading / read / want) |
+| `friends` | Friend links |
+| `toc` | Tick TOC spacing and right-edge margin |
+| `analytics` | Umami / GA4 / Clarity — empty disables |
 
-改完 `site.config.yaml` 重新构建生效。
+Rebuild after editing `site.config.yaml`.
 
-**无需重新构建的运行时项**：在 `/admin` 对应标签页保存后，写入 `content/*.json` 并立即生效——
+**Runtime overrides (no rebuild needed)** — save in `/admin` and the value is written to `content/*.json` and takes effect immediately:
 
-- `content/place.json` — 居住地 / 天气（`/admin` 「地点」可按城市名查坐标）
-- `content/beian.json` — 页脚 ICP / 公安备案号
+- `content/place.json` — residence / weather (`/admin` can look up coordinates from a city name)
+- `content/beian.json` — footer ICP / public-security beian numbers
 
-## 内容
+## Content
 
-### 博客文章 `content/blog/*.mdx`
+### Blog posts `content/blog/*.mdx`
 
 ```mdx
 ---
@@ -188,67 +194,68 @@ excerpt: 列表页显示的一句话摘要。
 正文从这里开始……
 ```
 
-### 笔记章节 `content/notes/*.mdx`
+### Notes chapters `content/notes/*.mdx`
 
-slug 对应 `lib/chapters.ts` 里的章节表；写法与博客一样（Markdown + MDX，共用同一套渲染管线）。把文件删掉，该章就回到空状态。
+The slug maps to the chapter table in `lib/chapters.ts`; the writing format is the same as blog posts (Markdown + MDX, shared renderer). Delete the file and the chapter falls back to its empty state.
 
-### 絮语 `content/bits.json`
+### Bits `content/bits.json`
 
 ```json
 { "id": "b-007", "date": "2026-12-27", "text": "一句短句。" }
 ```
 
-也可以用 `npm run new:bit -- "一句话的观察或想法"` 自动插到最前。
+Or `npm run new:bit -- "one observation"` to prepend one.
 
-### 本地字体
+### Fonts
 
-`public/fonts/` 自托管：GenRyuMin2（衬线正文）、霞鹜文楷 GB（LXGW WenKai GB）、朱雀仿宋（Zhuque Fangsong），无需联网。
+`public/fonts/` self-hosts GenRyuMin2 (serif body), LXGW WenKai GB and Zhuque Fangsong — no network required.
 
-## 本地控制台
+## Local admin
 
-`/admin` 只有本地 / 内网能访问（生产环境仅 loopback、`192.168.*`、`10.*`、`172.16–31.*` 放行，其他 Host 返回 403；设 `ADMIN_ENABLED=1` 放开）：
+`/admin` is only reachable from local or LAN hosts (loopback, `192.168.*`, `10.*`, `172.16–31.*`; everything else gets a 404; set `ADMIN_ENABLED=1` to open it up):
 
-| 标签页 | 读写 |
+| Tab | Reads / writes |
 | :--- | :--- |
-| 站点配置 | `site.config.yaml`（重新构建生效） |
-| 文章 | `content/blog/<slug>.mdx`（重新构建生效） |
-| 絮语 | `content/bits.json`（重新构建生效） |
-| 地点（居住地 / 天气） | `content/place.json` · 即时生效 |
-| 备案（ICP / 公安） | `content/beian.json` · 即时生效 |
+| Site config | `site.config.yaml` (rebuild to apply) |
+| Posts | `content/blog/<slug>.mdx` (rebuild to apply) |
+| Bits | `content/bits.json` (rebuild to apply) |
+| Place (residence / weather) | `content/place.json` · instant |
+| Beian (ICP / MPS) | `content/beian.json` · instant |
 
-保存直接写回仓库文件，可用 git diff 回滚。
+Saves write straight into the repository files, so `git diff` is your undo.
 
-## 命令
+## Commands
 
-| 命令 | 作用 |
+| Command | What it does |
 | :--- | :--- |
-| `npm run dev` | 开发服务器 `http://localhost:8103` |
-| `npm run build` / `npm start` | 构建 / 启动生产服务器（端口 8103） |
-| `npm run cf:build` / `npm run cf:deploy` | 构建 / 部署到 Cloudflare Workers（OpenNext） |
-| `npm run check:prod-artifacts` | 校验 sitemap / robots / canonical / og:url |
-| `npm run new:bit -- "…"` | 新增一条絮语 |
-| `npm run favicons` | 抓取友链站点 favicon 到 `public/friends/<host>.png` |
-| `npm run covers` | 从 Open Library 抓书架封面到 `public/books/<slug>.jpg` |
+| `npm run dev` | Dev server at `http://localhost:8103` |
+| `npm run build` / `npm start` | Build / serve production on port 8103 |
+| `npm run cf:build` / `npm run cf:deploy` | Build / deploy to Cloudflare Workers (OpenNext) |
+| `npm run check:prod-artifacts` | Verify sitemap / robots / canonical / og:url |
+| `npm run new:bit -- "…"` | Add a bit |
+| `npm run favicons` | Fetch friend-site favicons into `public/friends/<host>.png` |
+| `npm run covers` | Fetch bookshelf covers from Open Library into `public/books/<slug>.jpg` |
 
-## 目录结构
+## Project structure
 
 ```text
-cuvii-next/
-├── site.config.yaml            # 主题配置（唯一真相源）
+notan/
+├── site.config.yaml            # theme config (single source of truth)
 ├── app/
-│   ├── page.tsx                # 首页
-│   ├── notes/                  # 笔记首页 + /notes/[slug]/
-│   ├── blog/                   # 当年文章 + /blog/[slug]/ + /blog/archived/
-│   ├── bits/                   # 絮语
-│   ├── books/                  # 书架
-│   ├── friends/                # 友链
-│   ├── search/                 # 搜索
-│   ├── legal/                  # 隐私政策与服务条款
-│   ├── admin/                  # 本地控制台
+│   ├── page.tsx                # home
+│   ├── notes/                  # notes index + /notes/[slug]/
+│   ├── blog/                   # current year + /blog/[slug]/ + /blog/archived/
+│   ├── bits/                   # short notes
+│   ├── books/                  # bookshelf
+│   ├── friends/                # friend links
+│   ├── search/                 # search
+│   ├── legal/                  # privacy & terms
+│   ├── admin/                  # local console
 │   ├── api/                    # admin/* · place · beian · geocode · weather · contributions
 │   ├── rss.xml/ blog/rss.xml/ notes/rss.xml/ bits/rss.xml/
-│   ├── sitemap.ts · robots.ts
-│   └── globals.css             # 全站样式（design tokens 在顶部）
+│   ├── sitemap.ts · robots.ts · manifest.ts
+│   ├── not-found.tsx · favicon.ico · icon.png · apple-icon.png
+│   └── globals.css             # all site styles (design tokens at the top)
 ├── components/                 # SiteHeader · SiteFooter · HeroSky · TypographyDock · TocTicks ·
 │                               # CodePre · CalloutQuote · LikeRow · DislikeDodge · GithubActivity ·
 │                               # LocationMap · Weather · BeianInfo · ThemeToggle …
@@ -258,44 +265,72 @@ cuvii-next/
 │   ├── blog/*.mdx
 │   ├── notes/*.mdx
 │   └── bits.json
-├── public/                     # 字体、封面、友链 favicon、书籍封面、llms.txt、地图 worker
+├── public/                     # fonts, covers, favicons, book covers, llms.txt, map worker
 ├── scripts/                    # check-prod-artifacts · new-bit · fetch-favicons · fetch-book-covers
-└── assets/readme/              # README 图片
+└── assets/readme/              # README images
 ```
 
-### 地图的一个注记
+### A note on the map
 
-`public/maplibre-gl-worker.mjs` 是从 `node_modules/maplibre-gl/dist/` 拷出来的 worker 文件，`LocationMap` 通过 `setWorkerUrl` 指过去。CARTO 底图样式默认取 `name:en`，这里在加载样式 JSON 时把字段换成 `name:zh-Hans`，所以标注是中文。
+`public/maplibre-gl-worker.mjs` is the worker file copied from `node_modules/maplibre-gl/dist/`, pointed at with `setWorkerUrl`. CARTO's basemap styles prefer `name:en`; the style JSON is fetched and the field swapped for `name:zh-Hans` at load, so labels come out in Chinese.
 
-## 部署
+## Deployment
 
-### 自托管（Node）
+### Node (self-hosted)
 
 ```bash
 SITE_URL=https://your.domain npm run build
-npm start        # 监听 0.0.0.0:8103
+npm start        # listens on 0.0.0.0:8103
 ```
 
-站点用 systemd 常驻，反向代理到 8103 端口即可；`/admin` 控制台在这一模式下可用（仅本地 / 内网访问）。
+Run it under systemd and put a reverse proxy in front. In this mode the `/admin` console is available (local / LAN only).
 
 ### Cloudflare Workers
 
-仓库已带 OpenNext（`@opennextjs/cloudflare`）配置：`wrangler.jsonc` + `open-next.config.ts`。
+The repository ships OpenNext (`@opennextjs/cloudflare`) config: `wrangler.jsonc` + `open-next.config.ts`.
 
 ```bash
-npx wrangler login          # 或设置 CLOUDFLARE_API_TOKEN
+npx wrangler login          # or set CLOUDFLARE_API_TOKEN
 npm run cf:build            # opennextjs-cloudflare build
 npm run cf:deploy           # opennextjs-cloudflare deploy
 ```
 
-- 站点是 SSG，用 `staticAssetsIncrementalCache` 把预渲染页面直接放 Workers Static Assets，Worker 只跑 `/api/*`
-- 把 `wrangler.jsonc` 的 `vars.SITE_URL` 改成你的地址（canonical / sitemap / RSS 用）
-- Worker 名 `notan`，不绑定 D1 / KV / R2，与其他项目完全隔离
-- `/admin` 的后台写入依赖本地文件系统，Worker 上不可用（Host 校验本就会拒绝非本地来源）
-- `next.config.mjs` 会把居住地 / 备案信息打包进 `process.env.NOTAN_BOOT`，供没有文件系统的运行环境读取
+- The site is SSG and uses `staticAssetsIncrementalCache`, so prerendered pages are served from Workers Static Assets while the Worker only handles `/api/*`
+- Change `vars.SITE_URL` in `wrangler.jsonc` and the `routes` custom domain to yours
+- The Worker is named `notan` with no D1 / KV / R2 bindings — fully isolated from other projects
+- `/admin` writes to the local filesystem, so it is unavailable on Workers (the host check already rejects non-local requests)
+- `next.config.mjs` inlines the residence and beian settings into `process.env.NOTAN_BOOT` for environments without a filesystem
 
-线上：https://notan.2849288402.workers.dev
+Live: https://notan.jask.dev
 
-## 许可
+## Roadmap
+
+**Done**
+
+- [x] Notes chapters: data-driven MDX, empty state, sidebar, tick TOC, WebGL hero sky, typography dock
+- [x] Blog: current year + archive, Shiki code blocks, callouts, figures / gallery, footnotes, task lists
+- [x] Bits, bookshelf (favourite book, real covers), friends (favicons, hover screenshot)
+- [x] Build-time search index with keyboard navigation
+- [x] Home: stats, chapter map, GitHub activity heatmap, residence map + weather
+- [x] Light / dark theme with View Transition, page transition, glass dock header
+- [x] Config-driven site plus runtime overrides for place and beian
+- [x] Footer ICP / public-security beian support
+- [x] SEO / GEO: metadata, canonical, OG / Twitter, sitemap, robots, llms.txt, RSS ×4
+- [x] Favicon set (ico / png / apple-icon) and web manifest
+- [x] Deployed to Cloudflare Workers via OpenNext on notan.jask.dev
+- [x] Responsive down to 390px
+
+**Todo**
+
+- [ ] Accessibility pass: contrast of faint text, callout titles and code tokens; focus rings on search inputs; 44px touch targets; labelled task-list checkboxes; hero title contrast
+- [ ] i18n: translations and a working language switch (`site.langSwitch` is wired but has no translations behind it)
+- [ ] Admin authentication for non-local deployments
+- [ ] Comments (giscus or self-hosted)
+- [ ] Per-post OG images
+- [ ] Search: Cmd / Ctrl + K shortcut and fuzzy matching
+- [ ] Image lightbox for article images
+- [ ] Pagination for `/blog/` and `/bits/`
+
+## License
 
 [MIT](./LICENSE)
