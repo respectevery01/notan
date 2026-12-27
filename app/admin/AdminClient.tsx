@@ -196,7 +196,7 @@ export default function AdminClient() {
                   className="admin-input"
                   value={place.city}
                   onChange={(e) => setPlaceState((p) => ({ ...p, city: e.target.value }))}
-                  placeholder="如 武汉"
+                  placeholder="如 杭州"
                 />
               </label>
               <button type="button" className="admin-lookup" onClick={lookupCity} disabled={geoBusy}>

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // GitHub contribution calendar.
 // Primary: github-contributions-api.jogruber.de (public mirror, reachable where github.com is blocked).
 // Fallback: scrape the public contributions page (no token).
-const USER = "respectevery01";
+const USER = process.env.GITHUB_USERNAME || "octocat";
 
 export const dynamic = "force-dynamic";
 

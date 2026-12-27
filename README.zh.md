@@ -116,7 +116,7 @@ site:
   title: Notan
   description: 记录对界面与设计的思考。
   since: 2026
-  author: Jask
+  author: Notan
   langSwitch: false     # 顶栏语言切换按钮（多语言未做，默认关闭）
 
 nav:                    # 顶栏中间导航
@@ -148,7 +148,7 @@ home:
   links:                # 「开始阅读」旁的社交链接
     - { text: GitHub, href: https://github.com/…, icon: github }
   place:                # 居住地 + 天气
-    { city: 武汉, lat: 30.58333, lng: 114.26667 }
+    { city: 杭州, lat: 30.2741, lng: 120.1551 }
 
 books:
   - { title: The Elements of Typographic Style, author: Robert Bringhurst, status: reading, year: 1992, favorite: true, cover: /books/elements-of-typographic-style.jpg }
@@ -158,7 +158,7 @@ bits: { years: 2 }
 feedback: { blockDislike: true }
 
 friends:
-  - { name: SkyWT, url: https://skywt.cn/, desc: SkyWT 的网站. }
+  - { name: Example, url: https://example.com/, desc: 一条示例友链。 }
 
 analytics:
   umami: { src: https://…/script.js, websiteId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx }
@@ -177,7 +177,7 @@ analytics:
 | `toc` | 右侧刻度目录与文章栏间距、距视口右缘留白 |
 | `analytics` | Umami / GA4 / Clarity，留空不加载 |
 
-改完 `site.config.yaml` 重新构建生效。
+改完 `site.config.yaml` 重新构建生效。`GITHUB_USERNAME`（环境变量）决定 GitHub 活跃度热力图显示的账号，默认 `octocat`。
 
 **无需重新构建的运行时项**：在 `/admin` 对应标签页保存后，写入 `content/*.json` 并立即生效——
 

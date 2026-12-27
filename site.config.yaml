@@ -10,7 +10,7 @@ site:
   description: 记录对界面与设计的思考。
   since: 2026
   # 作者名：Hello 页签名、博客署名默认值
-  author: Jask
+  author: Notan
   # 顶栏语言切换按钮（多语言还没做，默认关闭；开启也只是个摆设）
   langSwitch: false
 
@@ -73,9 +73,9 @@ home:
       place: 计算机科学与技术 学士 · 杭州
   # 居住地（首页地图 + 天气）
   place:
-    city: 武汉
-    lat: 30.5928
-    lng: 114.3055
+    city: 杭州
+    lat: 30.2741
+    lng: 120.1551
   about:
     - 这是一份持续更新的设计笔记：每章讲一个主题，尽量用可交互的例子把细节说清楚。
     - 从字体排版、色彩、图标到动效，内容会一直补下去。
@@ -92,26 +92,20 @@ home:
   # 「开始阅读」旁边的一排链接（放社交媒体）
   links:
     - text: GitHub
-      href: https://github.com/respectevery01
+      href: https://github.com/respectevery01/notan
       icon: github
-    - text: 推特
-      href: https://x.com/jask_don
-      icon: x
-    - text: 邮箱
-      href: mailto:hi@jask.dev
-      icon: mail
     - text: RSS
       href: /rss.xml
       icon: rss
 
 # 友链（/friends/）
 friends:
-  - name: Whono
-    url: https://astro.whono.me/
-    desc: 一个极简双栏 Astro 主题的展示站
-  - name: SkyWT
-    url: https://skywt.cn/
-    desc: SkyWT 的网站.
+  - name: Example
+    url: https://example.com/
+    desc: 一条示例友链。
+  - name: Astro
+    url: https://astro.build/
+    desc: 示例：另一条友链。
 
 # 絮语页的年份筛选
 bits:
@@ -120,14 +114,12 @@ bits:
 
 # 反馈按钮
 feedback:
-  # 点踩：true = 不让点（和 cuvii 一样，只有图标）；false = 和点赞一样计数
+  # 点踩：true = 不让点（只有图标）；false = 和点赞一样计数
   blockDislike: true
 
 # 统计（留空的项不加载）
 analytics:
-  umami:
-    src: https://www.wyt.icu/script.js
-    websiteId: d7261c39-90d9-4c5c-abb5-02ded5fa4507
+  # Umami：{ src: https://…/script.js, websiteId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx }
   # Google Analytics 4 衡量 ID（G-XXXXXXX）
   ga4: ""
   # Microsoft Clarity 项目 ID

@@ -116,7 +116,7 @@ site:
   title: Notan
   description: 记录对界面与设计的思考。
   since: 2026
-  author: Jask
+  author: Notan
   langSwitch: false     # header language button (i18n not built yet; off by default)
 
 nav:                    # header navigation
@@ -148,7 +148,7 @@ home:
   links:                # social links next to the "start reading" pill
     - { text: GitHub, href: https://github.com/…, icon: github }
   place:                # residence + weather
-    { city: 武汉, lat: 30.58333, lng: 114.26667 }
+    { city: 杭州, lat: 30.2741, lng: 120.1551 }
 
 books:
   - { title: The Elements of Typographic Style, author: Robert Bringhurst, status: reading, year: 1992, favorite: true, cover: /books/elements-of-typographic-style.jpg }
@@ -158,7 +158,7 @@ bits: { years: 2 }
 feedback: { blockDislike: true }
 
 friends:
-  - { name: SkyWT, url: https://skywt.cn/, desc: SkyWT 的网站. }
+  - { name: Example, url: https://example.com/, desc: 一条示例友链。 }
 
 analytics:
   umami: { src: https://…/script.js, websiteId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx }
@@ -177,7 +177,7 @@ analytics:
 | `toc` | Tick TOC spacing and right-edge margin |
 | `analytics` | Umami / GA4 / Clarity — empty disables |
 
-Rebuild after editing `site.config.yaml`.
+Rebuild after editing `site.config.yaml`. `GITHUB_USERNAME` (environment variable) picks the account shown in the GitHub activity heatmap — it defaults to `octocat`.
 
 **Runtime overrides (no rebuild needed)** — save in `/admin` and the value is written to `content/*.json` and takes effect immediately:
 

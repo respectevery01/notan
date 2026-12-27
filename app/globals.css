@@ -497,7 +497,7 @@ body {
 }
 
 
-/* --- skywt.cn-inspired home (personal about page) --- */
+/* --- editorial home (personal about page) --- */
 :root { --serif: "Source Serif 4", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif; }
 .home { min-height: 100vh; display: flex; flex-direction: column; font-family: var(--serif); }
 .home-top {
@@ -665,7 +665,7 @@ body {
 .home-row-place { margin: 0; font-size: 16px; line-height: 24px; color: var(--subtle); }
 
 
-/* --- shared site header (skywt-style, on every page) --- */
+/* --- shared site header (on every page) --- */
 .site-hd { position: sticky; top: 0; z-index: 70; background: var(--bg); }
 .site-hd-in {
   max-width: 1280px; margin: 0 auto; padding: 0 16px; height: 48px;
@@ -827,7 +827,7 @@ body {
   .site-hd[data-dock="true"] .site-hd-in { max-width: calc(100vw - 24px); }
 }
 
-/* ---------- blog (skywt layout, cuvii design language) ---------- */
+/* ---------- blog (editorial layout) ---------- */
 .blog-main { max-width: 576px; margin: 0 auto; padding: 112px 18px 96px; }
 .blog-h1 { margin: 0 0 48px; font-size: 24px; line-height: 32px; font-weight: 550; color: var(--ink); }
 .blog-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -989,7 +989,7 @@ body {
 .prose ol { list-style: decimal; }
 
 
-/* prev/next: skywt style — plain two columns, no cards */
+/* prev/next: plain two columns, no cards */
 .blog-pn { display: flex; gap: 16px; margin: 32px 0 0; }
 .blog-pn-item {
   flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; border-radius: 0;

@@ -8,7 +8,8 @@
     { "pattern": "notan.jask.dev", "custom_domain": true }
   ],
   "vars": {
-    "SITE_URL": "https://notan.jask.dev"
+    "SITE_URL": "https://notan.jask.dev",
+    "GITHUB_USERNAME": "respectevery01"
   },
   "assets": {
     "directory": ".open-next/assets",
