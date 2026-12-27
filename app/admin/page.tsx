@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import SiteHeaderServer from "../../components/SiteHeaderServer";
 import AdminClient from "./AdminClient";
 
@@ -6,7 +8,15 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminPage() {
+// Same rule as the admin APIs: loopback / LAN hosts only (or ADMIN_ENABLED=1).
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|::1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/;
+
+export default async function AdminPage() {
+  const h = await headers();
+  const host = (h.get("host") || "").split(":")[0].replace(/^\[|\]$/g, "");
+  const local = process.env.ADMIN_ENABLED === "1" || LOCAL_HOST.test(host);
+  if (!local) notFound();
+
   return (
     <>
       <SiteHeaderServer />
