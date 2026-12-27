@@ -4,7 +4,9 @@ export const FALLBACK_SITE_URL = "https://example.com";
 let warned = false;
 
 export function getSiteUrl(): string {
-  return (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const raw = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "");
+  return raw.trim().replace(/\/+$/, "");
 }
 
 export function siteUrlOrWarn(): string {

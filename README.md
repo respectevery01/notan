@@ -280,6 +280,11 @@ notan/
 
 ## Deployment
 
+<p align="center">
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frespectevery01%2Fnotan"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32" /></a>
+  <a href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Frespectevery01%2Fnotan"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32" /></a>
+</p>
+
 ### Node (self-hosted)
 
 ```bash
@@ -306,6 +311,10 @@ npm run cf:deploy           # opennextjs-cloudflare deploy
 - `next.config.mjs` inlines the residence and beian settings into `process.env.NOTAN_BOOT` for environments without a filesystem
 
 Live: https://notan.jask.dev
+
+### Vercel
+
+Import the repository into Vercel — it detects Next.js and builds with `npm run build`. Set `SITE_URL` in the project environment if you use a custom domain; without it the build falls back to `VERCEL_PROJECT_PRODUCTION_URL`. `/admin` stays disabled in production (host check) and the runtime `content/*.json` overrides are baked at build time, so edit `site.config.yaml` and redeploy instead.
 
 ## Roadmap
 

@@ -280,6 +280,11 @@ notan/
 
 ## 部署
 
+<p align="center">
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Frespectevery01%2Fnotan"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32" /></a>
+  <a href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Frespectevery01%2Fnotan"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare" height="32" /></a>
+</p>
+
 ### 自托管（Node）
 
 ```bash
@@ -306,6 +311,10 @@ npm run cf:deploy           # opennextjs-cloudflare deploy
 - `next.config.mjs` 会把居住地 / 备案信息打包进 `process.env.NOTAN_BOOT`，供没有文件系统的运行环境读取
 
 线上：https://notan.jask.dev
+
+### Vercel
+
+直接把仓库导入 Vercel 即可——它会识别 Next.js 并用 `npm run build` 构建。绑了自定义域名就在环境变量里设 `SITE_URL`；不设时构建会回退到 `VERCEL_PROJECT_PRODUCTION_URL`。`/admin` 在生产环境不可用（host 校验），运行时 `content/*.json` 覆盖也在构建期固化，改完 `site.config.yaml` 重新部署即可。
 
 ## 路线图
 
